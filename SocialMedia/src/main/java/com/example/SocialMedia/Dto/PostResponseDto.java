@@ -16,7 +16,7 @@ public class PostResponseDto {
     private Integer sharesCount;
     private LocalDateTime createdAt;
     private UserSummaryDto user;
-    private List<String> imageUrls;
+    private List<String> mediaUrls;
     private List<CommentResponseDto> comments;
 
     public PostResponseDto(Post post) {
@@ -28,8 +28,8 @@ public class PostResponseDto {
         if (post.getUser() != null) {
             this.user = new UserSummaryDto(post.getUser().getName(), post.getUser().getSurname(), post.getUser().getEmail());
         }
-        this.imageUrls = post.getImages() == null ? List.of() :
-            post.getImages().stream().map(img -> img.getFileUrl()).collect(Collectors.toList());
+        this.mediaUrls = post.getMedias() == null ? List.of() :
+            post.getMedias().stream().map(img -> img.getFileUrl()).collect(Collectors.toList());
         this.comments = post.getComments() == null ? List.of() :
             post.getComments().stream().map(CommentResponseDto::new).collect(Collectors.toList());
     }
@@ -38,7 +38,7 @@ public class PostResponseDto {
     public String getContent() { return content; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public UserSummaryDto getUser() { return user; }
-    public List<String> getImageUrls() { return imageUrls; }
+    public List<String> getMediaUrls() { return mediaUrls; }
     public List<CommentResponseDto> getComments() { return comments; }
     public Integer getLikesCount() { return likesCount; }
     public Integer getSharesCount() { return sharesCount; }

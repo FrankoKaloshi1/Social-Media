@@ -17,7 +17,7 @@ public class Post {
     private String content;
 
     @OneToMany(mappedBy = "post", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-    private List<Image> images = new ArrayList<>();
+    private List<Media> medias = new ArrayList<>();
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
@@ -59,8 +59,8 @@ public class Post {
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
-    public List<Image> getImages() { return images; }
-    public void setImages(List<Image> images) { this.images = images; }
+    public List<Media> getMedias() { return medias; }
+    public void setMedias(List<Media> medias) { this.medias = medias; }
 
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }

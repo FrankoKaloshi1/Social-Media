@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "images")
-public class Image {
+public class Media {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,8 +17,14 @@ public class Image {
     @Column(name = "file_type")
     private String fileType;
 
+    @Column(name = "file_size")
+    private Long fileSize;
+
     @Column(name = "file_url", nullable = false)
     private String fileUrl;
+
+    @Column(name = "is_reels", nullable = false)
+    private boolean isReels = false;
 
     @Column(name = "uploaded_at")
     private LocalDateTime uploadedAt;
@@ -36,7 +42,7 @@ public class Image {
         this.uploadedAt = LocalDateTime.now();
     }
 
-    public Image() {}
+    public Media() {}
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -58,4 +64,10 @@ public class Image {
 
     public Post getPost() { return post; }
     public void setPost(Post post) { this.post = post; }
+
+    public boolean isReels() { return isReels; }
+    public void setReels(boolean isReels) { this.isReels = isReels; }
+
+    public Long getFileSize() { return fileSize; }
+    public void setFileSize(Long fileSize) { this.fileSize = fileSize; }
 }

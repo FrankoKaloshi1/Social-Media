@@ -5,12 +5,12 @@ import org.springframework.stereotype.Service;
 import com.example.SocialMedia.Dto.CreatePostRequest;
 import com.example.SocialMedia.Dto.UpdatePostRequest;
 import com.example.SocialMedia.model.Comment;
-import com.example.SocialMedia.model.Image;
+import com.example.SocialMedia.model.Media;
 import com.example.SocialMedia.model.Post;
 import com.example.SocialMedia.model.User;
 import com.example.SocialMedia.repositories.CommentRepository;
 import com.example.SocialMedia.repositories.FollowerRepository;
-import com.example.SocialMedia.repositories.ImageRepository;
+import com.example.SocialMedia.repositories.MediaRepository;
 import com.example.SocialMedia.repositories.PostRepository;
 import com.example.SocialMedia.repositories.UserRepository;
 
@@ -18,24 +18,24 @@ import com.example.SocialMedia.repositories.UserRepository;
 public class PostService {
 
     private final PostRepository postRepository;
-    private final ImageRepository imageRepository;
+    private final MediaRepository imageRepository;
     private final UserRepository userRepository;
     private final CommentRepository commentRepository;
     private final FollowerRepository followerRepository;
+    private final MediaService mediaService;
 
-    public PostService(PostRepository postRepository, ImageRepository imageRepository, UserRepository userRepository, CommentRepository commentRepository, FollowerRepository followerRepository) {
+    public PostService(PostRepository postRepository, MediaRepository imageRepository, UserRepository userRepository, CommentRepository commentRepository, FollowerRepository followerRepository, MediaService mediaService) {
         this.postRepository = postRepository;
         this.imageRepository = imageRepository;
         this.userRepository = userRepository;
         this.commentRepository = commentRepository;
         this.followerRepository = followerRepository;
+        this.mediaService = mediaService;
     }
 
     public List<Post> getPostsByUser(Long ownerId, Long viewerId) {
         boolean isOwner = ownerId.equals(viewerId);
         boolean isFollowing = followerRepository.isFollowing(viewerId, ownerId);
-
-        List<Post> userPosts = postRepository.findByUserId(ownerId);
 
         User user = userRepository.findById(ownerId)
                 .orElseThrow(() -> new RuntimeException("User not found with id: " + ownerId));
@@ -81,7 +81,7 @@ public class PostService {
         }   
 
         for (Long imageId : imagesId) {
-            Image image = imageRepository.findById(imageId)
+            Media image = imageRepository.findById(imageId)
                     .orElseThrow(() -> new RuntimeException("Image not found with id: " + imageId));
            image.setPost(savedPost);
            imageRepository.save(image);
@@ -116,16 +116,16 @@ public class PostService {
             throw new RuntimeException("User not authorized to delete this post");
         }
 
-        List<Image> images = imageRepository.findByPostId(postId);
+        List<Media> media = imageRepository.findByPostId(postId);
         List<Comment> comments = commentRepository.findByPostId(postId);
+        
         for (Comment comment : comments) {
             commentRepository.delete(comment);
         }
-        for (Image image : images) {
-            imageRepository.delete(image);
-        }
 
-        postRepository.delete(post);
+        for (Media x : media) {
+            mediaService.deleteMedia(x.getId());
+        }
     }
 
 }

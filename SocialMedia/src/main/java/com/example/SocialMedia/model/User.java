@@ -37,7 +37,7 @@ public class User {
 
     @JsonIgnore
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    private List<Image> images;
+    private List<Media> images;
 
     @JsonIgnore
     @OneToMany(mappedBy = "followerUser", cascade = CascadeType.ALL)
@@ -95,8 +95,8 @@ public class User {
     public List<Comment> getComments() { return comments; }
     public void setComments(List<Comment> comments) { this.comments = comments; }
 
-    public List<Image> getImages() { return images; }
-    public void setImages(List<Image> images) { this.images = images; }
+    public List<Media> getImages() { return images; }
+    public void setImages(List<Media> images) { this.images = images; }
 
     public List<Follower> getFollowing() { return following; }
     public void setFollowing(List<Follower> following) { this.following = following; }

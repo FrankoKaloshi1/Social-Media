@@ -23,8 +23,8 @@ public class SharedPostResponseDto {
         if (post.getUser() != null) {
             this.user = new UserSummaryDto(post.getUser().getName(), post.getUser().getSurname(), post.getUser().getEmail());
         }
-        this.imageUrls = post.getImages() == null ? List.of() :
-            post.getImages().stream().map(img -> img.getFileUrl()).collect(Collectors.toList());
+        this.imageUrls = post.getMedias() == null ? List.of() :
+            post.getMedias().stream().map(img -> img.getFileUrl()).collect(Collectors.toList());
     }
 
     public Long getId() { return id; }
