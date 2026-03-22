@@ -7,9 +7,9 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.SocialMedia.Dto.CreatePostRequest;
-import com.example.SocialMedia.Dto.PostResponseDto;
-import com.example.SocialMedia.Dto.UpdatePostRequest;
+import com.example.SocialMedia.Dto.Request.CreatePostRequest;
+import com.example.SocialMedia.Dto.Request.UpdatePostRequest;
+import com.example.SocialMedia.Dto.Response.PostResponseDto;
 import com.example.SocialMedia.model.Post;
 import com.example.SocialMedia.services.JwtService;
 import com.example.SocialMedia.services.PostService;

@@ -2,8 +2,8 @@ package com.example.SocialMedia.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.SocialMedia.Dto.FollowerResponseDto;
-import com.example.SocialMedia.Dto.UserSummaryDto;
+import com.example.SocialMedia.Dto.Response.FollowerResponseDto;
+import com.example.SocialMedia.Dto.Response.UserSummaryDto;
 import com.example.SocialMedia.model.User;
 import com.example.SocialMedia.services.FollowService;
 import com.example.SocialMedia.services.JwtService;

@@ -2,7 +2,7 @@ package com.example.SocialMedia.services;
 
 import org.springframework.stereotype.Service;
 
-import com.example.SocialMedia.Dto.SendMessageRequest;
+import com.example.SocialMedia.Dto.Request.SendMessageRequest;
 import com.example.SocialMedia.model.Post;
 import com.example.SocialMedia.repositories.PostRepository;
 

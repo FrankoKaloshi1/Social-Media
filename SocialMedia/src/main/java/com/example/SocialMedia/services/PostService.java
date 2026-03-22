@@ -2,8 +2,9 @@ package com.example.SocialMedia.services;
 
 import java.util.List;
 import org.springframework.stereotype.Service;
-import com.example.SocialMedia.Dto.CreatePostRequest;
-import com.example.SocialMedia.Dto.UpdatePostRequest;
+
+import com.example.SocialMedia.Dto.Request.CreatePostRequest;
+import com.example.SocialMedia.Dto.Request.UpdatePostRequest;
 import com.example.SocialMedia.model.Comment;
 import com.example.SocialMedia.model.Media;
 import com.example.SocialMedia.model.Post;

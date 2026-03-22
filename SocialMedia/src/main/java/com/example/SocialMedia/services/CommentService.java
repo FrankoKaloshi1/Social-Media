@@ -2,7 +2,7 @@ package com.example.SocialMedia.services;
 
 import java.util.List;
 
-import com.example.SocialMedia.Dto.CreateCommentRequest;
+import com.example.SocialMedia.Dto.Request.CreateCommentRequest;
 import com.example.SocialMedia.model.Comment;
 import com.example.SocialMedia.model.Post;
 import com.example.SocialMedia.model.User;

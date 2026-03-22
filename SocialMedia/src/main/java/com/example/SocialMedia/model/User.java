@@ -61,10 +61,20 @@ public class User {
 
     @OneToMany(mappedBy = "sender", cascade = CascadeType.ALL)
     private List<Chat> sentMessages;
+
     @OneToMany(mappedBy = "receiver", cascade = CascadeType.ALL)
     private List<Chat> receivedMessages;
+
     @OneToMany(mappedBy = "userDeleted", cascade = CascadeType.ALL)
     private List<Chat> deletedMessages;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<Story> stories;
+
+    @OneToMany(mappedBy = "viewUser", cascade = CascadeType.ALL)
+    private List<Story> viewedStories;
+
+    
 
      
     @PrePersist
@@ -121,4 +131,12 @@ public class User {
 
     public java.time.LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(java.time.LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public List<Story> getStories() { return stories; }
+    public void setStories(List<Story> stories) { this.stories = stories; }
+
+    public List<Story> getViewedStories() { return viewedStories; }
+    public void setViewedStories(List<Story> viewedStories) { this.viewedStories = viewedStories; }
+
+
 }

@@ -1,4 +1,4 @@
-package com.example.SocialMedia.Dto;
+package com.example.SocialMedia.Dto.Request;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.util.List;

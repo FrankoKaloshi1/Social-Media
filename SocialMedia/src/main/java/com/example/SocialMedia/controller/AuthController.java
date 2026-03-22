@@ -8,8 +8,8 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
-import com.example.SocialMedia.Dto.LoginRequest;
-import com.example.SocialMedia.Dto.UserRegisterRequest;
+import com.example.SocialMedia.Dto.Request.LoginRequest;
+import com.example.SocialMedia.Dto.Request.UserRegisterRequest;
 import com.example.SocialMedia.model.User;
 import com.example.SocialMedia.services.AuthService;
 

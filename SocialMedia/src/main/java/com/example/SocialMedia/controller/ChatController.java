@@ -13,10 +13,10 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.SocialMedia.Dto.ChatMessageResponseDto;
-import com.example.SocialMedia.Dto.DeleteMessagesRequest;
-import com.example.SocialMedia.Dto.SendMessageRequest;
-import com.example.SocialMedia.Dto.UpdateMessageRequest;
+import com.example.SocialMedia.Dto.Request.DeleteMessagesRequest;
+import com.example.SocialMedia.Dto.Request.SendMessageRequest;
+import com.example.SocialMedia.Dto.Request.UpdateMessageRequest;
+import com.example.SocialMedia.Dto.Response.ChatMessageResponseDto;
 import com.example.SocialMedia.services.ChatService;
 import com.example.SocialMedia.services.JwtService;
 
