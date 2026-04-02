@@ -1,4 +1,4 @@
-package com.example.SocialMedia.Dto;
+package com.example.SocialMedia.Dto.Response;
 
 import com.example.SocialMedia.model.Comment;
 

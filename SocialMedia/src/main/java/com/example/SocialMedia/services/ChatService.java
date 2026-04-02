@@ -13,11 +13,11 @@ import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import com.example.SocialMedia.Dto.ChatMessageResponseDto;
-import com.example.SocialMedia.Dto.DeleteMessagesRequest;
-import com.example.SocialMedia.Dto.SendMessageRequest;
-import com.example.SocialMedia.Dto.SharedPostResponseDto;
-import com.example.SocialMedia.Dto.UpdateMessageRequest;
+import com.example.SocialMedia.Dto.Request.DeleteMessagesRequest;
+import com.example.SocialMedia.Dto.Request.SendMessageRequest;
+import com.example.SocialMedia.Dto.Request.UpdateMessageRequest;
+import com.example.SocialMedia.Dto.Response.ChatMessageResponseDto;
+import com.example.SocialMedia.Dto.Response.SharedPostResponseDto;
 import com.example.SocialMedia.model.Chat;
 import com.example.SocialMedia.model.Post;
 import com.example.SocialMedia.model.User;

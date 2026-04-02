@@ -1,4 +1,4 @@
-package com.example.SocialMedia.Dto;
+package com.example.SocialMedia.Dto.Response;
 
 public class UserSummaryDto {
 

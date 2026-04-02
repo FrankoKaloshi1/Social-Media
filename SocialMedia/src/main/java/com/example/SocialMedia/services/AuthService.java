@@ -3,8 +3,8 @@ package com.example.SocialMedia.services;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.example.SocialMedia.Dto.LoginRequest;
-import com.example.SocialMedia.Dto.UserRegisterRequest;
+import com.example.SocialMedia.Dto.Request.LoginRequest;
+import com.example.SocialMedia.Dto.Request.UserRegisterRequest;
 import com.example.SocialMedia.model.User;
 import com.example.SocialMedia.repositories.UserRepository;
 

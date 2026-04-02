@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.example.SocialMedia.Dto.FollowerResponseDto;
-import com.example.SocialMedia.Dto.UserSummaryDto;
+import com.example.SocialMedia.Dto.Response.FollowerResponseDto;
+import com.example.SocialMedia.Dto.Response.UserSummaryDto;
 import com.example.SocialMedia.model.Follower;
 import com.example.SocialMedia.model.User;
 import com.example.SocialMedia.repositories.FollowerRepository;

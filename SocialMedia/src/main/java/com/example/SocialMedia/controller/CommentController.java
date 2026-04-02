@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.SocialMedia.Dto.CommentResponseDto;
-import com.example.SocialMedia.Dto.CreateCommentRequest;
-import com.example.SocialMedia.Dto.UpdateCommentRequest;
+import com.example.SocialMedia.Dto.Request.CreateCommentRequest;
+import com.example.SocialMedia.Dto.Request.UpdateCommentRequest;
+import com.example.SocialMedia.Dto.Response.CommentResponseDto;
 import com.example.SocialMedia.model.Comment;
 import com.example.SocialMedia.services.CommentService;
 import com.example.SocialMedia.services.JwtService;

@@ -2,7 +2,7 @@ package com.example.SocialMedia.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.SocialMedia.Dto.SendMessageRequest;
+import com.example.SocialMedia.Dto.Request.SendMessageRequest;
 import com.example.SocialMedia.services.JwtService;
 import com.example.SocialMedia.services.ShareService;
 

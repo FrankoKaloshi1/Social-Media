@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "images")
+@Table(name = "media")
 public class Media {
 
     @Id

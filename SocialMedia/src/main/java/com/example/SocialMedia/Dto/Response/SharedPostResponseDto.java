@@ -1,4 +1,4 @@
-package com.example.SocialMedia.Dto;
+package com.example.SocialMedia.Dto.Response;
 
 import java.time.LocalDateTime;
 import java.util.List;

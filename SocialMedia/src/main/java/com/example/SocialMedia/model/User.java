@@ -55,18 +55,28 @@ public class User {
     @OneToMany(mappedBy = "blockedUser", cascade = CascadeType.ALL)
     private List<Block> blockedBy;
 
-     
     @Column(name = "created_at")
     private java.time.LocalDateTime createdAt;
 
     @OneToMany(mappedBy = "sender", cascade = CascadeType.ALL)
     private List<Chat> sentMessages;
+
     @OneToMany(mappedBy = "receiver", cascade = CascadeType.ALL)
     private List<Chat> receivedMessages;
+
     @OneToMany(mappedBy = "userDeleted", cascade = CascadeType.ALL)
     private List<Chat> deletedMessages;
 
-     
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<Story> stories;
+
+    @OneToMany(mappedBy = "viewedUser", cascade = CascadeType.ALL)
+    private List<ViewStory> viewedStories;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<HighlightGroup> highlightGroups;
+
     @PrePersist
     public void prePersist() {
         this.createdAt = java.time.LocalDateTime.now();
@@ -121,4 +131,15 @@ public class User {
 
     public java.time.LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(java.time.LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public List<Story> getStories() { return stories; }
+    public void setStories(List<Story> stories) { this.stories = stories; }
+
+    public List<ViewStory> getViewedStories() { return viewedStories; }
+    public void setViewedStories(List<ViewStory> viewedStories) { this.viewedStories = viewedStories; }
+
+    public List<HighlightGroup> getHighlightGroups() { return highlightGroups; }
+    public void setHighlightGroups(List<HighlightGroup> highlightGroups) { this.highlightGroups = highlightGroups; }
+
+
 }

@@ -1,4 +1,4 @@
-package com.example.SocialMedia.Dto;
+package com.example.SocialMedia.Dto.Request;
 
 public class UpdateMessageRequest {
 
