@@ -9,4 +9,6 @@ import com.example.SocialMedia.model.CloseFriends;
 public interface CloseFriendsRepository extends JpaRepository<CloseFriends, Long> {
 List<CloseFriends> findByUserId(Long userId);
 
+Boolean existsByUserIdAndCloseFriendId(Long userId, Long closeFriendId);
+
 }

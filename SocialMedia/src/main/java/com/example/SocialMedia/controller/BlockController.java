@@ -2,10 +2,8 @@ package com.example.SocialMedia.controller;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.example.SocialMedia.services.BlockService;
 import com.example.SocialMedia.services.JwtService;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;

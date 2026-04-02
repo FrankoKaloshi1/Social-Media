@@ -11,6 +11,7 @@ public class StoryDetailsResponseDto {
     private LocalDateTime createdAt;
     private Integer totalViewCount;
     private List<StoryViewerCountDto> viewers;
+    
 
     public StoryDetailsResponseDto(
             Story story,

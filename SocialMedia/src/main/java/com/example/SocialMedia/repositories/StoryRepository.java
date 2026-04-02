@@ -13,5 +13,7 @@ public interface StoryRepository extends JpaRepository<Story, Long> {
     List<Story> findByHasFinishedFalseAndCreatedAtBefore(LocalDateTime cutoff);
 
     List<Story> findByUserIdAndIsSavedTrue(Long userId);
+
+    List<Story> findByHighlightGroupId(Long highlightGroupId);
     
 }

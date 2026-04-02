@@ -32,8 +32,8 @@ public class Story {
     @Column(name = "is_public", nullable = false)
     private Boolean isPublic;
 
-   @ManyToOne
-   @JoinColumn(name = "media_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "media_id", nullable = false)
     private Media media;
 
     @ManyToOne
@@ -41,11 +41,11 @@ public class Story {
     private User user;
 
     @ManyToOne
-    @JoinColumn(name = "view_user_id", nullable = true)
-    private User viewUser;
+    @JoinColumn(name = "highlight_group_id", nullable = true)
+    private HighlightGroup highlightGroup;
 
-    @Column(name = "view_user_count", nullable = false)
-    private Integer viewUserCount;
+    @Column(name = "highlightedAt", nullable = true)
+    private LocalDateTime highlightedAt;
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
@@ -81,10 +81,10 @@ public class Story {
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
-    public User getViewUser() { return viewUser; }
-    public void setViewUser(User viewUser) { this.viewUser = viewUser; }
+    public HighlightGroup getHighlightGroup() { return highlightGroup; }
+    public void setHighlightGroup(HighlightGroup highlightGroup) { this.highlightGroup = highlightGroup; }
 
-    public Integer getViewUserCount() { return viewUserCount; }
-    public void setViewUserCount(Integer viewUserCount) { this.viewUserCount = viewUserCount; }
+    public LocalDateTime getHighlightedAt() { return highlightedAt; }
+    public void setHighlightedAt(LocalDateTime highlightedAt) { this.highlightedAt = highlightedAt; }
 
 }

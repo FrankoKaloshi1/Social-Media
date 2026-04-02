@@ -1,5 +1,6 @@
 package com.example.SocialMedia.services;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -57,20 +58,31 @@ public class StoryService {
        Story story = storyRepository.findById(storyId)
                 .orElseThrow(() -> new RuntimeException("Story not found with id: " + storyId));
 
-        if(story.getHasFinished()) {
-
-            throw new RuntimeException("Story has finished and is no longer available");
-        }
 
         Boolean isOwner = userId.equals(story.getUser().getId());
 
-        Boolean isCloseFriend = closeFriendsRepository.findByUserId(story.getUser().getId()).stream()
-                .anyMatch(cf -> cf.getCloseFriend().getId().equals(userId));
+        Boolean isCloseFriend = closeFriendsRepository.existsByUserIdAndCloseFriendId(story.getUser().getId(), userId);
 
-        if(!story.getIsPublic() && ( !isOwner || !isCloseFriend)) {
-            throw new RuntimeException("Story is private and user does not have access");
-        
+        if(!story.getIsPublic() && !isOwner && !isCloseFriend) {
+            throw new RuntimeException("Story is private.");
         }
+
+        if (story.getHasFinished() && !story.getIsSaved()) {
+            throw new RuntimeException("Story has finished.");
+        }
+        if(story.getHasFinished() && story.getIsSaved()) {
+            if(isOwner) {
+                return new StoryResponseDto(story, new StoryMediaDto(story.getMedia()));
+            } else {
+                throw new RuntimeException("Story has finished.");
+            }
+        }
+
+        if(!isOwner) {
+            
+    storyHelper.addViewToStory(story, userId);
+        }
+
 
 
         return new StoryResponseDto(story, new StoryMediaDto(story.getMedia())) ;
@@ -83,23 +95,32 @@ public class StoryService {
 
         Boolean isOwner = userId.equals(userStoryId);
 
-        Boolean isCloseFriend = closeFriendsRepository.findByUserId(userStoryId).stream()
-                .anyMatch(cf -> cf.getCloseFriend().getId().equals(userId));
-        List<StoryResponseDto> accessibleStories = stories.stream()
-                .filter(story -> story.getIsPublic() || isOwner || isCloseFriend)
-                .filter(story -> !story.getHasFinished())
-                .map(story -> new StoryResponseDto(story, new StoryMediaDto(story.getMedia())))
-                .toList();
+        Boolean isCloseFriend = closeFriendsRepository.existsByUserIdAndCloseFriendId(userStoryId, userId);
+
+        List<StoryResponseDto> accessibleStories = new ArrayList<>();
+
+        for (Story story : stories) {
+            if (story.getIsPublic() || isOwner || isCloseFriend) {
+                if (!story.getHasFinished()) {
+                    accessibleStories.add(new StoryResponseDto(story, new StoryMediaDto(story.getMedia())));
+                }
+            }
+        }
+                
 
         return accessibleStories;
     }
 
 
 
-    public Story createStory(Long userId , CreateStoryRequest createStoryRequest) {
+    public StoryDetailsResponseDto createStory(Long userId , CreateStoryRequest createStoryRequest) {
         Story story = new Story();
         Media media = mediaRepository.findById(createStoryRequest.getMediaId()).orElseThrow(() -> new RuntimeException("Media not found"));
         User user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
+
+        if(!media.getUser().getId().equals(userId)) {
+            throw new RuntimeException("User does not own the media");
+        }
 
         story.setMedia(media);
         story.setUser(user);
@@ -109,7 +130,7 @@ public class StoryService {
         story.setIsPublic(createStoryRequest.getIsPublic());
         story.setViewUserCount(0);
 
-        return storyRepository.save(story);
+        return storyHelper.toStoryResponse(storyRepository.save(story));
     }     
 
     public Story deleteStory(Long userId , Long storyId) {

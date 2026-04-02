@@ -2,25 +2,18 @@ package com.example.SocialMedia.controller;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.function.EntityResponse;
-
 import com.example.SocialMedia.Dto.Request.CreateStoryRequest;
 import com.example.SocialMedia.model.Story;
-import com.example.SocialMedia.repositories.UserRepository;
 import com.example.SocialMedia.services.JwtService;
 import com.example.SocialMedia.services.StoryService;
-
 import jakarta.validation.Valid;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestParam;
-
-
 
 
 @RestController
@@ -35,8 +28,8 @@ public class StoryController {
         this.jwtService = jwtService;
     }
 
-    @GetMapping("/{user_id}")
-    public ResponseEntity<?> getStories(@RequestHeader("Authorization") String authHeader , @RequestParam(required = true) Long userStoryId){
+    @GetMapping("/user/{user_id}")
+    public ResponseEntity<?> getStories(@RequestHeader("Authorization") String authHeader , @PathVariable("user_id") Long userStoryId){
 
         {
             try {
@@ -53,7 +46,7 @@ public class StoryController {
     }
 
     @GetMapping("/{story_id}")
-        public ResponseEntity<?> getStory(@RequestHeader("Authorization") String authHeader , @RequestParam(required = true) Long storyId){
+        public ResponseEntity<?> getStory(@RequestHeader("Authorization") String authHeader , @PathVariable("story_id") Long storyId){
 
             try {
                 String token = authHeader.substring(7);
@@ -69,7 +62,7 @@ public class StoryController {
 
 
     @GetMapping("/details/{story_id}")
-    public ResponseEntity<?> getStoryDetails(@RequestParam(required = true) Long storyId , @RequestHeader("Authorization") String authHeader) {
+    public ResponseEntity<?> getStoryDetails(@PathVariable("story_id") Long storyId , @RequestHeader("Authorization") String authHeader) {
         try{
 
             String token = authHeader.substring(7);
@@ -100,7 +93,7 @@ public class StoryController {
     }
 
     @DeleteMapping("/{story_id}")
-    public ResponseEntity<?> deleteStory(@RequestHeader("Authorization") String authHeader , @RequestParam(required = true) Long storyId) {
+    public ResponseEntity<?> deleteStory(@RequestHeader("Authorization") String authHeader , @PathVariable("story_id") Long storyId) {
 
         try {
             String token = authHeader.substring(7);

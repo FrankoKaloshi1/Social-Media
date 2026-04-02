@@ -1,14 +1,14 @@
 package com.example.SocialMedia.Dto.Request;
 
 
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 public class CreateStoryRequest {
 
-    @NotBlank(message = "Content must not be blank")
+    @NotNull(message = "mediaId must not be null")
     private Long mediaId;
 
-    @NotBlank(message = "Visibility must not be blank")
+    @NotNull(message = "isPublic must not be null")
     private Boolean isPublic;
 
     public Long getMediaId(){ return mediaId; }
